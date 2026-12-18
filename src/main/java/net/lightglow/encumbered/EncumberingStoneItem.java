@@ -32,7 +32,9 @@ public class EncumberingStoneItem extends Item {
             } else {
                 nbt.putBoolean("encubering", !stack.getNbt().getBoolean("encubering"));
             }
-            player.playSound(SoundEvents.UI_BUTTON_CLICK.value(), SoundCategory.MASTER, 0.5f, 1.5f);
+            if (player.getWorld().isClient()){
+                player.playSound(SoundEvents.UI_BUTTON_CLICK.value(), SoundCategory.MASTER, 0.5f, 1.5f);
+            }
             return true;
         } else {
             return false;
@@ -55,7 +57,12 @@ public class EncumberingStoneItem extends Item {
     @Override
     public void appendTooltip(ItemStack stack, @Nullable World world, List<Text> tooltip, TooltipContext context) {
         tooltip.add(Text.translatable("encumberedstone.stone.description"));
-        tooltip.add(Text.translatable( "encumberedstone.stone.enabled").append(String.valueOf(stack.getOrCreateNbt().getBoolean("encubering"))));
+
+        if (stack.getOrCreateNbt().getBoolean("encubering")){
+            tooltip.add(Text.translatable( "encumberedstone.stone.enabled"));
+        }else{
+            tooltip.add(Text.translatable( "encumberedstone.stone.disabled"));
+        }
     }
 }
 

@@ -1,5 +1,6 @@
 {
   "item.encumberedstone.encumbering_stone": "Encumbering Stone",
-  "encumberedstone.stone.description": "Right click to stop Item pickups",
-  "encumberedstone.stone.enabled": "Is Enabled: "
+  "encumberedstone.stone.description": "Right click to toggle Item pickups",
+  "encumberedstone.stone.enabled": "§aEnabled",
+  "encumberedstone.stone.disabled": "§cDisabled"
 }

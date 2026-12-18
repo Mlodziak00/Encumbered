@@ -19,7 +19,7 @@ public class PlayerInventoryMixin implements ItemEncumberedInventoryGetter {
 
 
     @Override
-    public boolean containsEncumbered(TagKey<Item> tag) {
+    public boolean encumbered$containsEncumbered(TagKey<Item> tag) {
         Iterator var2 = this.combinedInventory.iterator();
 
         while(var2.hasNext()) {

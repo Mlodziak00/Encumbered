@@ -25,7 +25,7 @@ public abstract class ExampleMixin {
 
 	@Inject(at = @At(value = "INVOKE", target = "Lnet/minecraft/item/ItemStack;getCount()I"), method = "onPlayerCollision", cancellable = true)
 	private void init(PlayerEntity player, CallbackInfo info) {
-		if (player.getInventory().containsEncumbered(ModItemTags.ENCUMBERING_STONE)) {
+		if (player.getInventory().encumbered$containsEncumbered(ModItemTags.ENCUMBERING_STONE)) {
 			info.cancel();
 		}
 	}
